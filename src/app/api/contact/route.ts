@@ -27,6 +27,14 @@ function limited(ip: string) {
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+/** Lets the form show an honest "not connected" notice before anyone writes a message. */
+export async function GET() {
+  const configured = Boolean(
+    process.env.RESEND_API_KEY && process.env.CONTACT_TO_EMAIL && process.env.CONTACT_FROM_EMAIL,
+  );
+  return NextResponse.json({ configured }, { headers: { "Cache-Control": "no-store" } });
+}
+
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   if (limited(ip)) {

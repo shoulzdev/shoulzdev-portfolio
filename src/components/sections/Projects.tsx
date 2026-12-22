@@ -2,6 +2,7 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { placeholderProjects, publishedProjects } from "@/data/projects";
+import { resolveScreenshots } from "@/lib/screenshots";
 
 export function Projects() {
   return (
@@ -16,7 +17,7 @@ export function Projects() {
         <div className="space-y-6">
           {publishedProjects.map((p, i) => (
             <Reveal key={p.slug}>
-              <ProjectCard project={p} index={i + 1} featured />
+              <ProjectCard project={p} shots={resolveScreenshots(p)} index={i + 1} featured />
             </Reveal>
           ))}
         </div>

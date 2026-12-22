@@ -1,22 +1,32 @@
 import Image from "next/image";
 import type { Project } from "@/data/projects";
+import type { ResolvedShot } from "@/lib/screenshots";
 
 /**
  * Shows the project's real screenshot when one is supplied; otherwise an abstract
  * workspace schematic, labelled as such so it is never mistaken for the product UI.
  */
-export function ProjectVisual({ project, priority = false }: { project: Project; priority?: boolean }) {
-  if (project.image) {
+export function ProjectVisual({
+  project,
+  shot,
+  priority = false,
+}: {
+  project: Project;
+  shot?: ResolvedShot;
+  priority?: boolean;
+}) {
+  if (shot) {
     return (
-      <Image
-        src={project.image.src}
-        alt={project.image.alt}
-        width={project.image.width}
-        height={project.image.height}
-        priority={priority}
-        sizes="(min-width: 1024px) 60vw, 100vw"
-        className="h-full w-full object-cover"
-      />
+      <div className="relative h-full w-full">
+        <Image
+          src={shot.src}
+          alt={shot.alt}
+          fill
+          priority={priority}
+          sizes="(min-width: 1024px) 60vw, 100vw"
+          className="object-cover object-top"
+        />
+      </div>
     );
   }
 

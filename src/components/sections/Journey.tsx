@@ -2,7 +2,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { journey } from "@/data/journey";
 
-const stateLabel = { done: "Completed", current: "In progress", next: "Ahead" } as const;
+const stateLabel = { done: "Earlier", current: "Ongoing", next: "Ahead" } as const;
 const stateStyle = {
   done: "border-violet bg-violet",
   current: "border-amber bg-amber",

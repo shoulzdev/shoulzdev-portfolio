@@ -13,7 +13,7 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
 
   /**
-   * Downloadable CV in /public. This is a PUBLIC copy with phone number and email removed.
+   * Downloadable CV in /public. It is public and includes the phone number and email shown on the CV.
    * Set to "" to hide the CV buttons.
    */
   cv: "/Aderiye-Oluwasola-Michael-CV.pdf",

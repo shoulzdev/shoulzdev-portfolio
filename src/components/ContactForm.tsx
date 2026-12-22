@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUpRight, CheckCircle2, Loader2, TriangleAlert } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LIMITS, validateContact, type FieldErrors } from "@/lib/contact";
 import { site } from "@/data/site";
 
@@ -17,6 +17,19 @@ const fieldBase =
 export function ContactForm() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [errors, setErrors] = useState<FieldErrors>({});
+  // null = still checking. false = server has no mail provider configured.
+  const [configured, setConfigured] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/contact", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((j: { configured?: boolean }) => alive && setConfigured(j.configured !== false))
+      .catch(() => alive && setConfigured(true)); // unknown: let the submit path report any problem
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -166,9 +179,29 @@ export function ContactForm() {
         </div>
       )}
 
+      {configured === false && (
+        <div role="status" className="flex gap-3 rounded-md border border-amber/50 bg-amber/[0.06] p-4 text-sm text-bone">
+          <TriangleAlert size={18} className="mt-0.5 shrink-0 text-amber" />
+          <div>
+            <p>This form isn&apos;t connected to an inbox yet, so messages can&apos;t be delivered right now.</p>
+            <p className="mt-2 text-mute">
+              Please reach me on{" "}
+              <a className="underline underline-offset-4" href={site.linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>{" "}
+              or{" "}
+              <a className="underline underline-offset-4" href={site.github} target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+              .
+            </p>
+          </div>
+        </div>
+      )}
+
       <button
         type="submit"
-        disabled={status.kind === "sending"}
+        disabled={status.kind === "sending" || configured === false}
         className="group inline-flex items-center gap-2 rounded-md bg-violet px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-violet-soft hover:text-ink disabled:opacity-60"
       >
         {status.kind === "sending" ? (

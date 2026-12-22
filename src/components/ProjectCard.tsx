@@ -2,9 +2,19 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { ProjectVisual } from "./ProjectVisual";
+import type { ResolvedShot } from "@/lib/screenshots";
 
 /** Reusable project presentation. Only published projects render; placeholders are listed by the section. */
-export function ProjectCard({ project, featured = false }: { project: Project; index?: number; featured?: boolean }) {
+export function ProjectCard({
+  project,
+  shots = [],
+  featured = false,
+}: {
+  project: Project;
+  shots?: ResolvedShot[];
+  index?: number;
+  featured?: boolean;
+}) {
   return (
     <article
       className={`group relative grid overflow-hidden rounded-2xl border border-line bg-graphite transition-colors hover:border-mute/60 ${
@@ -12,7 +22,7 @@ export function ProjectCard({ project, featured = false }: { project: Project; i
       }`}
     >
       <div className={`relative aspect-[8/5] overflow-hidden ${featured ? "lg:col-span-7 lg:aspect-auto lg:min-h-[26rem]" : ""}`}>
-        <ProjectVisual project={project} priority={featured} />
+        <ProjectVisual project={project} shot={shots[0]} priority={featured} />
       </div>
       <div className={`flex flex-col justify-between gap-10 p-6 md:p-10 ${featured ? "lg:col-span-5" : ""}`}>
         <div>

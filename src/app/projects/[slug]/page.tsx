@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ProjectGallery } from "@/components/ProjectGallery";
 import { ProjectVisual } from "@/components/ProjectVisual";
+import { resolveScreenshots } from "@/lib/screenshots";
 import { getProject, publishedProjects } from "@/data/projects";
 
 type Params = { slug: string };
@@ -30,6 +32,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   const project = getProject(slug);
   if (!project) notFound();
 
+  const shots = resolveScreenshots(project);
   const idx = publishedProjects.findIndex((p) => p.slug === slug);
   const next = publishedProjects[idx + 1];
 
@@ -60,9 +63,15 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           ))}
         </dl>
 
-        <div className="mt-6 aspect-[8/5] max-h-[34rem] w-full overflow-hidden rounded-2xl border border-line md:aspect-[2/1]">
-          <ProjectVisual project={project} priority />
-        </div>
+        {shots.length ? (
+          <div className="mt-10">
+            <ProjectGallery shots={shots} title={project.title} />
+          </div>
+        ) : (
+          <div className="mt-6 aspect-[8/5] max-h-[34rem] w-full overflow-hidden rounded-2xl border border-line md:aspect-[2/1]">
+            <ProjectVisual project={project} priority />
+          </div>
+        )}
 
         <div className="mt-16 grid gap-12 lg:grid-cols-12">
           <nav aria-label="Case study sections" className="hidden lg:col-span-3 lg:block">

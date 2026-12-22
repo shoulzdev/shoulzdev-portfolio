@@ -27,8 +27,14 @@ Everything personal lives in `src/data/`: no component edits needed.
 ### Adding a project
 Copy an object in `projects.ts`, set `status: "published"` and fill the fields. A case-study page appears at
 `/projects/<slug>` automatically, and the card appears in the Projects section. Empty sections render as
-"Awaiting details" rather than invented text. For screenshots, put files in `public/projects/<slug>/` and set
-`image`. Until then a labelled interface schematic is shown (clearly "not a screenshot").
+"Awaiting details" rather than invented text. For screenshots, see below.
+
+### Kovalent screenshots
+Save images into `public/projects/kovalent/` named **`dashboard`**, **`planner`** and **`ai-workspace`**
+(`.png`, `.jpg` or `.webp`; 16:10, ideally 1600x1000). Each one that exists is shown automatically as a tab on the
+case study page (the first becomes the project card cover). Ones that don't exist are simply not shown.
+Until any are added, a labelled illustration ("not a screenshot") is used. Before adding screenshots, hide or
+blur real student names, emails and any other personal data.
 
 ### Things marked as placeholders on purpose
 Project slots, the internship slot, further courses and certifications are visibly marked **Placeholder** and
@@ -41,11 +47,12 @@ Edit `src/data/experience.ts`: copy an entry, set `kind` to `experience`, `educa
 ### Kovalent case study
 The content in `src/data/projects.ts` was checked against the real Kovalent codebase (stack, document handling,
 validation, rate limiting, etc.). It deliberately omits the AI provider/model, secrets and internal admin tooling.
-Add screenshots via the `image` field once you have images you are happy to make public.
+Add screenshots as described above once you have images you are happy to make public.
 
 ## CV download
-The CV buttons serve `public/Aderiye-Oluwasola-Michael-CV.pdf`, a public copy **without phone number or email**.
-To update it, replace that file (check it first for personal details), or set `cv: ""` in `src/data/site.ts` to hide the buttons.
+The CV buttons serve `public/Aderiye-Oluwasola-Michael-CV.pdf`. It is **public** and includes your phone number,
+email, GitHub and LinkedIn (all clickable). Anyone, including scrapers, can read those details. To update it,
+replace that file, or set `cv: ""` in `src/data/site.ts` to hide the buttons.
 
 ## Contact form setup (required for it to actually send)
 

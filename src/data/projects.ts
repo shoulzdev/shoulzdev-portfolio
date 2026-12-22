@@ -6,8 +6,9 @@
  * /projects/<slug>. Any field left empty is shown as "awaiting details" on the
  * page, never as invented content.
  *
- * To add a screenshot: put the file in /public/projects/<slug>/ and set
- * `image: { src: "/projects/<slug>/cover.png", alt: "…", width: 1600, height: 1000 }`.
+ * To add screenshots: save images in /public/projects/<slug>/ using the `file` names listed in
+ * `screenshots` (png, jpg or webp, ideally 1600x1000). They appear automatically on the next
+ * build, and a screenshot that does not exist yet is simply not shown. No placeholders are rendered.
  */
 
 export type ProjectCategory =
@@ -26,6 +27,15 @@ export interface CaseStudySection {
   items?: string[];
 }
 
+export interface Screenshot {
+  /** File name without extension, inside /public/projects/<slug>/ (e.g. "dashboard"). */
+  file: string;
+  /** Short tab label, e.g. "Dashboard". */
+  label: string;
+  caption: string;
+  alt: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -39,7 +49,7 @@ export interface Project {
   role?: string;
   /** Verified technologies only. Empty means "to be confirmed". */
   stack: string[];
-  image?: { src: string; alt: string; width: number; height: number };
+  screenshots?: Screenshot[];
   links?: { label: string; href: string }[];
   sections: CaseStudySection[];
 }
@@ -58,6 +68,26 @@ export const projects: Project[] = [
     // Verified against the project configuration (server/package.json; the client has no framework or build step).
     stack: ["JavaScript", "HTML and CSS", "Node.js", "Express.js", "MongoDB", "Mongoose", "JWT authentication"],
     links: [{ label: "Visit Kovalent", href: "https://www.kovalent.cloud/" }],
+    screenshots: [
+      {
+        file: "dashboard",
+        label: "Dashboard",
+        caption: "The Kovalent dashboard.",
+        alt: "Screenshot of the Kovalent student dashboard",
+      },
+      {
+        file: "planner",
+        label: "Academic planner",
+        caption: "The study planner, with AI-generated schedules.",
+        alt: "Screenshot of the Kovalent academic study planner",
+      },
+      {
+        file: "ai-workspace",
+        label: "AI workspace",
+        caption: "Conversational AI with saved conversations and file attachments.",
+        alt: "Screenshot of the Kovalent AI workspace",
+      },
+    ],
     sections: [
       {
         title: "Product purpose",
